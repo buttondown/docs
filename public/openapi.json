@@ -26583,7 +26583,6 @@
           "invalid_file_type",
           "invalid_identifier",
           "invalid_zip",
-          "malformed_csv",
           "missing_file",
           "unsupported_pages",
           "unsupported_pdf"

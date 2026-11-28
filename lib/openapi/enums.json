@@ -608,11 +608,6 @@
       "name": "Invalid ZIP file",
       "variant": "error"
     },
-    "malformed_csv": {
-      "description": "The CSV couldn't be parsed.",
-      "name": "Malformed CSV",
-      "variant": "error"
-    },
     "missing_file": {
       "description": "The request has neither a file nor a `source` to import from.",
       "name": "Missing file",
