@@ -736,6 +736,10 @@
         },
         {
           "discriminant": "page",
+          "value": "api-automations-send-draft"
+        },
+        {
+          "discriminant": "page",
           "value": "api-automations-analytics"
         }
       ]

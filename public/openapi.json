@@ -2787,6 +2787,140 @@
         ]
       }
     },
+    "/automations/{id}/send-draft": {
+      "post": {
+        "operationId": "send_automation_draft",
+        "summary": "Send Automation Draft",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "title": "Id",
+              "type": "string",
+              "description": "The ID of the automation.",
+              "example": "aut_01h8xg4j3k2m1n0p9q8r7s6t5v"
+            },
+            "required": true,
+            "description": "The ID of the automation.",
+            "example": "aut_01h8xg4j3k2m1n0p9q8r7s6t5v"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorMessage"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorMessage"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorMessage"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorMessage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorMessage"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "description": "Requests permitted per minute.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Unix timestamp at which the window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorMessage"
+                }
+              }
+            }
+          }
+        },
+        "description": "Send a draft of an automation's custom email to specific recipients",
+        "tags": [
+          "Automations"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutomationSendDraftInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
     "/books": {
       "post": {
         "operationId": "create_book",
@@ -22876,6 +23010,67 @@
         ],
         "title": "FailureBreakdownItem",
         "type": "object"
+      },
+      "AutomationSendDraftInput": {
+        "additionalProperties": false,
+        "properties": {
+          "subject": {
+            "description": "The subject of the draft email.",
+            "title": "Subject",
+            "type": "string"
+          },
+          "body": {
+            "description": "The body of the draft email.",
+            "title": "Body",
+            "type": "string"
+          },
+          "template": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The template of the draft email.",
+            "title": "Template"
+          },
+          "attachment_ids": {
+            "default": [],
+            "description": "The IDs of the attachments to send with the email.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Attachment Ids",
+            "type": "array"
+          },
+          "recipients": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A list of email addresses to send the email to. Defaults to the account's email address.",
+            "example": [
+              "telemachus@buttondown.email"
+            ],
+            "title": "Recipients"
+          }
+        },
+        "required": [
+          "subject",
+          "body"
+        ],
+        "title": "AutomationSendDraftInput",
+        "type": "object",
+        "description": "The request body for `POST /automations/{id}/send-draft`."
       },
       "Book": {
         "description": "A book that a newsletter recommends or sells.",
