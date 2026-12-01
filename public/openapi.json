@@ -33340,6 +33340,7 @@
           "mark_comments_as_active",
           "mark_comments_as_spammy",
           "replay_events",
+          "reprocess_skipped_external_feed_items",
           "update_survey_statuses",
           "cancel_stripe_subscriptions",
           "modify_stripe_subscriptions",

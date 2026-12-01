@@ -514,6 +514,11 @@
       "name": "Replay events",
       "variant": "info"
     },
+    "reprocess_skipped_external_feed_items": {
+      "description": "Queue skipped external feed items for processing. Target specific item IDs in `ids`, or pass `[\"all\"]` with an optional `external_feed_id` to scope to a single feed.",
+      "name": "Reprocess skipped external feed items",
+      "variant": "info"
+    },
     "resubscribe_subscribers": {
       "description": "Resubscribe multiple unsubscribed subscribers in bulk.",
       "name": "Resubscribe subscribers",
