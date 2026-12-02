@@ -13,6 +13,8 @@ By default, newly created subscribers are subject to [double opt-in](/double-opt
 
 You can't disable this behavior globally, but you *can* disable it on a per-subscriber basis by providing a `type` of `regular` in the request body.
 
+If your newsletter can't send the confirmation email right now (for example, it is over its plan's subscriber limit, or it is under review), the request returns a `400` with `newsletter_not_accepting_subscribers` instead of creating a subscriber who can never confirm.
+
 ## Handling collisions and updates
 
 By default, Buttondown tries to preserve existing subscriber data, even when you create a new subscriber with the same email address.
