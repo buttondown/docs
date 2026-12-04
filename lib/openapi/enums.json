@@ -618,6 +618,11 @@
       "name": "Missing file",
       "variant": "error"
     },
+    "rate_limited": {
+      "description": "The newsletter has made too many import requests today. The limit resets at midnight UTC.",
+      "name": "Rate limited",
+      "variant": "error"
+    },
     "unsupported_pages": {
       "description": "Apple Pages files can't be imported; upload your email archive instead.",
       "name": "Unsupported Pages file",
