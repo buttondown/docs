@@ -23,8 +23,9 @@ const SelfResizingIframe = ({ srcDoc }: { srcDoc: string }) => {
   // The cookie is set on `.buttondown.com`, so demo-only usernames from
   // `demo.buttondown.com` leak into docs. Those usernames don't exist on
   // production, so fall back to a known-good newsletter in that case.
-  const resolvedUsername =
-    username && !DEMO_USERNAMES.has(username) ? username : FALLBACK_USERNAME;
+  const ownUsername =
+    username && !DEMO_USERNAMES.has(username) ? username : null;
+  const resolvedUsername = ownUsername ?? FALLBACK_USERNAME;
   srcDoc = srcDoc.replace("{username}", resolvedUsername);
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -40,12 +41,22 @@ const SelfResizingIframe = ({ srcDoc }: { srcDoc: string }) => {
   }, []);
 
   return (
-    <iframe
-      srcDoc={srcDoc}
-      ref={iframeRef}
-      className="w-full h-48"
-      title="Live code block"
-    />
+    <>
+      <iframe
+        key={resolvedUsername}
+        srcDoc={srcDoc}
+        ref={iframeRef}
+        onLoad={(event) => resizeIframe(event.currentTarget)}
+        sandbox={ownUsername ? undefined : "allow-same-origin"}
+        className="w-full h-48"
+        title="Live code block"
+      />
+      {username !== undefined && !ownUsername && (
+        <p className="mt-2 text-sm text-gray-500">
+          Log in to Buttondown to try this form with your own newsletter.
+        </p>
+      )}
+    </>
   );
 };
 
