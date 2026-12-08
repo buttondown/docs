@@ -60,6 +60,20 @@ You can set a canonical URL in a number of ways:
 
 Whether search engines, AI crawlers, and everything else may index your archive is controlled by the Crawling add-on in [Settings → Archives](https://buttondown.com/settings/archives), not by your hosting domain. See [Crawling](/email-archives#crawling) for what each toggle does. On a custom hosting domain, the AI crawlers and everything else toggles additionally write `Disallow: /` rules into your domain's `robots.txt`.
 
+## Enforcing HTTPS
+
+Once your custom hosting domain (or custom tracking domain) is verified, you can turn on **Enforce HTTPS (HSTS)** in its domain settings. HSTS (HTTP Strict Transport Security) tells web browsers to always connect to your domain over HTTPS instead of falling back to unencrypted HTTP.
+
+To keep rollout safe, Buttondown ramps the browser cache duration (`max-age`) gradually:
+
+- **First 24 hours:** 5 minutes (`max-age=300`)
+- **Days 1–7:** 1 week (`max-age=604800`)
+- **After 7 days:** 1 year (`max-age=31536000`)
+
+Buttondown never submits customer domains to browser HSTS preload lists, since removing a domain from preload lists takes months.
+
+Only turn off **Enforce HTTPS (HSTS)** if you plan to serve your domain without HTTPS, for example by moving it to a host that may not support HTTPS right away. If your new host serves HTTPS, leave it on. When it's off, Buttondown sends `max-age=0` so returning visitors' browsers clear the cached rule on their next HTTPS visit. Turn it off before you migrate and give visitors time to load your site.
+
 ## Moving away from Buttondown
 
 Sometimes our users find a newsletter platform that better meets their needs. No hard feelings! But if you're moving away from Buttondown, you want to make sure old links to your Buttondown account don't suddenly break.
