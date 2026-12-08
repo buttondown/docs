@@ -24217,7 +24217,7 @@
                 "type": "null"
               }
             ],
-            "description": "The ID of the [subscriber import](https://docs.buttondown.com/importing-subscribers) that created this subscriber, if any.",
+            "description": "The ID of the [subscriber import](https://docs.buttondown.com/importing-your-data#importing-your-subscribers) that created this subscriber, if any.",
             "title": "Subscriber Import Id"
           },
           "tags": {
@@ -24255,7 +24255,7 @@
                 "type": "null"
               }
             ],
-            "description": "The ID of the [registration form](https://docs.buttondown.com/registration-forms) the subscriber signed up through, if any.",
+            "description": "The ID of the [registration form](https://docs.buttondown.com/building-your-subscriber-base) the subscriber signed up through, if any.",
             "title": "Form Id"
           },
           "firewall_reasons": {
