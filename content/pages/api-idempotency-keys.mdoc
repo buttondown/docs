@@ -35,6 +35,8 @@ Content-Type: application/json
 
 We can rerun the request with the same idempotency key and it will return the same response as if we sent the request only once.
 
+If you send a request while an earlier request with the same idempotency key is still in progress, we don't run it. Instead, we return a `409 Conflict` with the code `idempotency_key_in_use`. Retry once the first request finishes to get its response.
+
 ## API request records and `response_data`
 
 If you [retrieve a past API request](/api-api-requests-retrieve) by its ID, the `response_data` field includes the response body when the request used an `X-Idempotency-Key` header. That lets you inspect what we returned for a retried or duplicate request. We omit `response_data` for requests made without an idempotency key, so non-idempotent calls do not retain response bodies on the request record.
