@@ -7,8 +7,8 @@ Whenever we make a backwards-incompatible change to the API, we release a new ve
 Buttondown determines the API version associated with a request in two ways:
 
 - If a request includes a `header` with the key `X-API-Version`, Buttondown will use that value as the API version.
-- If a request does not include a `header` with the key `X-API-Version`, Buttondown will use a _pinned_ version associated with the newsletter. This pinned version can be found (and changed) in the "API" section of your [settings page](https://buttondown.com/settings).
-- If a pinned version is not present on the newsletter, Buttondown will use the latest version of the API.
+- If a request does not include a `header` with the key `X-API-Version`, Buttondown will use the _pinned_ version associated with the API key. You choose this version when you create a key at [API → Keys](https://buttondown.com/keys), and you can migrate an existing key to the latest version from its page.
+- If a pinned version is not present on the API key, Buttondown will use the latest version of the API.
 
 For example, to pin a single request to a specific version:
 

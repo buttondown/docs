@@ -119,8 +119,6 @@ status: draft
 email_type: public
 slug: newsletter-issue-1
 publish_date: 2023-04-27T09:00:00Z
-created: 2023-04-25T15:32:18Z
-modified: 2023-04-26T10:45:22Z
 description: A brief description of this newsletter issue for SEO and archives
 image: https://placecats.com/1200/630
 attachments:
@@ -377,7 +375,7 @@ buttondown login
 If you've modified the same email both locally and on Buttondown:
 
 1. Back up your local changes: `cp -r ./buttondown ./buttondown-backup`
-2. Pull fresh content: `buttondown pull --force`
+2. Pull fresh content: `buttondown pull`
 3. Manually merge the differences
 4. Push the resolved content: `buttondown push`
 
@@ -385,7 +383,7 @@ If you've modified the same email both locally and on Buttondown:
 
 The CLI provides specific error messages for common issues:
 
-- **Missing title**: `Error: --title is required for the create command`
+- **Missing title**: `No title specified.`
 - **Invalid format**: `Skipping [file]: Invalid format (missing frontmatter)`
 - **Upload failures**: `Failed to upload image [filename]: [error message]`
 - **API errors**: `Failed to create email: [error details]`
