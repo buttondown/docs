@@ -14,7 +14,7 @@ faqItems: >
     },
     {
       "question": "Can I replay or backfill events?",
-      "answer": "Not directly — Buttondown does not store events for replay beyond the retry window. Use the test button to send a synthetic payload, or query the relevant resource (e.g. subscribers, emails) via the API to reconstruct state."
+      "answer": "Yes. Go to the [events log](https://buttondown.com/events), select the events you want to send again, and choose **Replay**. Buttondown processes each event again, which delivers it to your webhooks and runs any matching automations. To check your endpoint without a real event, use the test button to send a synthetic payload."
     }
   ]
 ---
@@ -48,7 +48,7 @@ The URL must be publicly reachable from the internet — Buttondown cannot deliv
 
 #### Events to trigger
 
-Select which events should trigger your webhook — common choices are `subscriber.created`, `email.sent`, and `comment.created`. You can select multiple events for a single webhook. See the [full list of event types](/api-webhooks-introduction#event_types) for everything available.
+Select which events should trigger your webhook — common choices are `subscriber.created`, `email.sent`, and `subscriber.commented`. You can select multiple events for a single webhook. See the [full list of event types](/api-webhooks-introduction#event_types) for everything available.
 
 #### Signing key (optional but recommended)
 

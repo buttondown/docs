@@ -12,7 +12,7 @@ flowchart
     inactive e1@--> active[Active]
     active e2@--> inactive
     active e3@--> |If Buttondown can't access the feed| failing[Failing]
-    failing e4@--> |After three attempts| inactive
+    failing e4@--> |After seven failed attempts in a row| inactive
     e3@{ animate: true }
     e4@{ animate: true }
 ```
